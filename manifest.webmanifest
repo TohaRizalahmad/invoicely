@@ -1,0 +1,14 @@
+{
+  "name": "Invoicely",
+  "short_name": "Invoicely",
+  "description": "Buat invoice, kuitansi dan penawaran lalu simpan sebagai PDF. Gratis tanpa daftar.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "id",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

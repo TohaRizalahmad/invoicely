@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invoicely</title>
+<meta name="claude:search" content="Invoicely, aplikasi pembuat invoice gratis tanpa login: unggah logo usaha, isi data klien, item dan harga, rekening bank, lalu lihat preview langsung dan simpan sebagai PDF. Tampilan editor biru tua di kiri dan kertas invoice A4 putih di kanan, juga nyaman di ponsel. Mendukung kuitansi, penawaran harga, nota, pajak PPN, diskon, uang muka, tanda tangan, terbilang rupiah dan riwayat invoice.">
+<meta name="theme-color" content="#111111">
+<meta name="application-name" content="Invoicely">
+<meta name="apple-mobile-web-app-title" content="Invoicely">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Lora:wght@400;700&family=Nunito:wght@400;700;800&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111111;--pn:#1b1b1b;--fd:#151515;--ln:#2f2f2f;--ink:#fafafa;--mu:#a3a3a3;--ac:#ffc9ad;--yl:#ff6b35;--rd:#ef4444;--bl:#ff6b35}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand b{font:800 20px/1 'Red Hat Display',sans-serif;letter-spacing:-.01em}
+.brand small{display:block;color:var(--mu);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:500;font-size:15px;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--mu)}
+.btn.pri{background:var(--yl);color:#111111;border-color:var(--yl);font-weight:700}
+.btn.ac{background:var(--ac);color:#111111;border-color:var(--ac)}
+.btn.dg{color:#ffb3a5;border-color:#6b2a2a}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.btn.ic{width:44px;padding:0}
+.main{display:grid;grid-template-columns:minmax(340px,460px) minmax(0,1fr);min-height:0}
+.ed{overflow-y:auto;padding:16px;padding-bottom:120px;border-right:1px solid var(--ln)}
+.pv{overflow:auto;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;align-items:center}
+.pvbar{width:100%;max-width:794px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mu);font-size:14px;gap:8px;flex-wrap:wrap}
+.stage{width:100%;max-width:794px}
+.scaler{transform-origin:top left;width:794px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.note{font-size:13px;color:var(--mu);margin:0 0 12px}
+details{background:var(--pn);border:1px solid var(--ln);border-radius:14px;margin-bottom:12px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font:700 17px/1.2 'Red Hat Display',sans-serif;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg)}
+summary i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--fd);display:grid;place-items:center;font-size:13px;color:var(--ac)}
+.bd{padding:0 16px 16px;display:grid;gap:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--ln);background:var(--fd);font-size:16px;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input[type=color]{padding:4px;height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:none}
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;border:1.5px dashed var(--ln);border-radius:12px;background:var(--fd)}
+.drop img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px}
+.drop .ph{width:56px;height:56px;border-radius:8px;background:#262626;display:grid;place-items:center;color:var(--mu);font-size:12px;text-align:center;flex:none}
+.drop div{flex:1 1 140px;font-size:14px;color:var(--mu)}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.it{background:var(--fd);border:1px solid var(--ln);border-radius:12px;padding:10px;display:grid;gap:8px}
+.it .top{display:flex;gap:6px;align-items:center}
+.it .top span{font-size:13px;color:var(--mu);margin-right:auto}
+.it .amt{font-size:14px;color:var(--ac);text-align:right}
+.tot{display:grid;gap:4px;background:var(--fd);border-radius:12px;padding:12px;font-size:15px}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font:800 20px 'Red Hat Display',sans-serif;color:var(--yl);border-top:1px solid var(--ln);padding-top:6px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--fd);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ac);color:#111111;border-color:var(--ac);font-weight:700}
+.sw{width:36px;height:36px;border-radius:50%;border:2px solid transparent;padding:0}
+.sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--bg) inset}
+.tabs{display:none}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
+.ov.on{display:flex}
+.sheet{background:var(--pn);border:1px solid var(--ln);border-radius:18px;width:100%;max-width:640px;max-height:86vh;overflow:auto;padding:18px}
+.sheet h2{font:800 22px/1.1 'Red Hat Display',sans-serif;margin:0 0 4px}
+.hrow{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}
+.hrow .tx{flex:1}
+.hrow .tx b{display:block}
+.hrow .tx span{font-size:13px;color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#pad{width:100%;height:200px;background:#fff;border-radius:12px;touch-action:none;display:block}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--yl);color:#111111;padding:10px 16px;border-radius:10px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translate(-50%,-6px)}
+#pdfHost{position:fixed;left:-10000px;top:0;width:794px}
+.hide-sm{}
+@media(max-width:900px){
+ .main{grid-template-columns:minmax(0,1fr)}
+ .ed{border-right:0;padding-bottom:110px}
+ .pv{padding:16px 12px 110px}
+ body.v-ed .pv,body.v-pv .ed{display:none}
+ .hide-sm{display:none}
+ .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln);z-index:10}
+ .tabs .btn{flex:1}
+ .tabs .on{background:var(--ac);color:#111111;border-color:var(--ac)}
+ .ov{padding:0}.sheet{border-radius:18px 18px 0 0}
+}
+@media(max-width:420px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Kertas invoice: hanya warna hex/rgba agar PDF akurat */
+.paper{width:794px;min-height:1123px;background:#ffffff;color:#1d2330;font:13px/1.5 var(--fb);padding:46px 50px 40px;position:relative;overflow:hidden}
+.paper *{min-width:auto}
+.paper .hd{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:26px}
+.paper .biz{display:flex;gap:14px;align-items:flex-start;max-width:58%}
+.paper .lg{max-width:120px;max-height:76px;object-fit:contain}
+.paper .bn{font:800 18px/1.2 var(--fh);color:#0f1424;margin-bottom:3px}
+.paper .bi{color:#5a6275;font-size:12px;line-height:1.55}
+.paper .ttl{text-align:right}
+.paper .dt{font:800 30px/1 var(--fh);color:var(--ac);letter-spacing:.02em;margin-bottom:10px}
+.paper .meta{margin-left:auto;border-collapse:collapse;font-size:12px}
+.paper .meta td{padding:2px 0 2px 14px;text-align:right}
+.paper .meta td:first-child{color:#6b7385}
+.paper .meta td:last-child{font-weight:700;color:#1d2330}
+.paper .pt{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;background:var(--tint);border-radius:10px;padding:14px 16px;margin-bottom:20px}
+.paper .lb{font-size:11px;color:#6b7385;font-weight:700;margin-bottom:3px}
+.paper .cn{font:700 15px/1.3 var(--fh);color:#0f1424}
+.paper .badge{font-weight:700;font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.paper table.items{width:100%;border-collapse:collapse;margin-bottom:16px}
+.paper .items th{background:var(--ac);color:#ffffff;font-size:12px;font-weight:700;text-align:left;padding:9px 10px}
+.paper .items th:first-child{border-radius:8px 0 0 8px;width:34px}
+.paper .items th:last-child{border-radius:0 8px 8px 0}
+.paper .items td{padding:10px;border-bottom:1px solid #e6e8ef;vertical-align:top}
+.paper .items .r{text-align:right;white-space:nowrap}
+.paper .items .sub{color:#7a8294;font-size:11.5px}
+.paper .sum{display:flex;justify-content:space-between;gap:24px;margin-bottom:22px}
+.paper .words{flex:1;font-style:italic;color:#4a5265;font-size:12px;padding-top:6px}
+.paper .words b{display:block;font-style:normal;font-size:11px;color:#6b7385;margin-bottom:2px}
+.paper table.tt{border-collapse:collapse;min-width:290px;font-size:13px}
+.paper .tt td{padding:5px 0}
+.paper .tt td:last-child{text-align:right;padding-left:24px;white-space:nowrap}
+.paper .tt .gt td{border-top:2px solid var(--ac);padding-top:9px;font:800 17px var(--fh);color:#0f1424}
+.paper .tt .due td{background:var(--tint);font-weight:700;color:var(--ac);padding:7px 8px}
+.paper .ft{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:18px}
+.paper .pay{flex:1}
+.paper .bk{border:1px solid #e1e4ec;border-left:4px solid var(--ac);border-radius:0;padding:8px 12px;margin-top:6px;max-width:330px}
+.paper .bk b{display:block;font-size:13px;color:#0f1424}
+.paper .bk .no{font:700 16px var(--fh);letter-spacing:.04em;color:#0f1424}
+.paper .bk span{font-size:12px;color:#5a6275}
+.paper .sg{text-align:center;min-width:200px}
+.paper .sg img{max-width:190px;max-height:90px;display:block;margin:6px auto}
+.paper .sg .sp{height:80px}
+.paper .sg .nm{border-top:1px solid #9aa1b2;padding-top:5px;font-weight:700;color:#0f1424}
+.paper .sg .jb{font-size:12px;color:#6b7385}
+.paper .nt{font-size:12px;color:#4a5265;margin-top:12px;white-space:normal}
+.paper .stamp{position:absolute;top:300px;right:60px;transform:rotate(-14deg);border:4px solid;border-radius:10px;padding:6px 18px;font:800 34px/1 var(--fh);letter-spacing:.08em;opacity:.22}
+.paper .bot{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--ac)}
+.paper.tp-modern{padding-top:0}
+.paper.tp-modern .hd{background:var(--ac);margin:0 -50px 26px;padding:34px 50px 26px;color:#ffffff}
+.paper.tp-modern .hd .bn,.paper.tp-modern .hd .dt,.paper.tp-modern .meta td:last-child{color:#ffffff}
+.paper.tp-modern .hd .bi,.paper.tp-modern .meta td:first-child{color:rgba(255,255,255,.82)}
+.paper.tp-modern .lgw{background:#ffffff;border-radius:10px;padding:8px}
+.paper.tp-klasik .hd{border-bottom:3px double var(--ac);padding-bottom:18px}
+.paper.tp-klasik .pt{background:#ffffff;border:1px solid #dfe2ea}
+.paper.tp-klasik .items th{background:#ffffff;color:var(--ac);border-bottom:2px solid var(--ac);border-radius:0}
+.paper.tp-minimal .dt{color:#0f1424}
+.paper.tp-minimal .pt{background:#ffffff;padding:0}
+.paper.tp-minimal .items th{background:#ffffff;color:#6b7385;border-bottom:1px solid #1d2330;border-radius:0}
+.paper.tp-minimal .bot{display:none}
+.paper .deco{display:none;position:absolute;z-index:0}
+.paper>.hd,.paper>.pt,.paper>table,.paper>.sum,.paper>.ft,.paper>.nt{position:relative;z-index:1}
+.paper.tp-elegan .hd{flex-direction:column;align-items:center;text-align:center;gap:16px;border-bottom:1px solid #d9dbe3;padding-bottom:20px}
+.paper.tp-elegan .biz{flex-direction:column;align-items:center;max-width:none;gap:8px}
+.paper.tp-elegan .ttl{text-align:center}
+.paper.tp-elegan .meta{margin:0 auto}
+.paper.tp-elegan .dt{color:#1d2330;font-size:26px;letter-spacing:.22em;font-weight:700}
+.paper.tp-elegan .pt{background:#ffffff;border-bottom:1px solid #d9dbe3;border-radius:0;padding:0 0 16px}
+.paper.tp-elegan .items th{background:#ffffff;color:#1d2330;border-bottom:1px solid #1d2330;border-radius:0;letter-spacing:.06em}
+.paper.tp-elegan .tt .gt td{border-top:1px solid #1d2330}
+.paper.tp-elegan .bot{height:3px}
+.paper.tp-tegas{border-top:14px solid #111111}
+.paper.tp-tegas .dt{font-size:56px;letter-spacing:-.02em}
+.paper.tp-tegas .pt{background:#111111;border-radius:0}
+.paper.tp-tegas .pt .cn{color:#ffffff}.paper.tp-tegas .pt .bi{color:#cfcfcf}.paper.tp-tegas .pt .lb{color:#9a9a9a}
+.paper.tp-tegas .items th{background:#111111;border-radius:0}
+.paper.tp-tegas .tt .gt td{background:var(--ac);color:#ffffff;border:0;padding:10px 10px}
+.paper.tp-tegas .bot{height:14px;background:#111111}
+.paper.tp-korporat{padding-top:0}
+.paper.tp-korporat .hd{background:#f3f4f7;margin:0 -50px 26px;padding:34px 50px 24px;border-bottom:4px solid var(--ac)}
+.paper.tp-korporat .meta{background:#ffffff;border:1px solid #dfe2ea}
+.paper.tp-korporat .meta td{padding:5px 10px}
+.paper.tp-korporat .pt{background:#ffffff;border:1px solid #dfe2ea;border-left:4px solid var(--ac);border-radius:0}
+.paper.tp-korporat .items th{border-radius:0}
+.paper.tp-korporat .items tbody tr:nth-child(even) td{background:#f6f7fa}
+.paper.tp-sidebar{padding-left:84px}
+.paper.tp-sidebar .deco{display:block;left:0;top:0;bottom:0;width:36px;background:var(--ac)}
+.paper.tp-sidebar .items th{background:#ffffff;color:var(--ac);border-bottom:2px solid var(--ac);border-radius:0}
+.paper.tp-sidebar .pt{border-radius:0}
+.paper.tp-sidebar .bot{display:none}
+.paper.tp-kreatif .deco{display:block;right:-130px;top:-150px;width:380px;height:380px;border-radius:50%;background:var(--tint)}
+.paper.tp-kreatif .dt{background:var(--ac);color:#ffffff;display:inline-block;padding:9px 20px;border-radius:999px;font-size:22px}
+.paper.tp-kreatif .pt{border-radius:18px}
+.paper.tp-kreatif .items td{border-bottom:1px dashed #d5d8e2}
+.paper.tp-kreatif .bk{border-left-width:1px;border-radius:12px}
+.paper.tp-kreatif .bot{left:50px;right:50px;bottom:24px;height:4px;border-radius:4px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.tcard{display:grid;gap:6px;justify-items:center;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--fd);font-size:14px;font-weight:500}
+.tcard[aria-pressed=true]{border:2px solid var(--yl);padding:7px}
+.tmini{display:block;width:96px;height:136px;overflow:hidden;border-radius:4px;background:#fff;pointer-events:none}
+.tsc{display:block;width:794px;transform:scale(.1209);transform-origin:top left}
+.btn.busy{pointer-events:none;opacity:.85}
+.btn.busy::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes dn{from{opacity:0;transform:translateY(-10px)}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.985)}}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes sheet{from{opacity:0;transform:translateY(40px)}}
+@keyframes swap{0%{opacity:.25;transform:translateY(6px) scale(.992)}100%{opacity:1;transform:none}}
+@keyframes bump{40%{transform:scale(1.08);color:#ffffff}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0)}50%{box-shadow:0 0 0 6px rgba(255,107,53,.18)}}
+@media(prefers-reduced-motion:no-preference){
+ header{animation:dn .5s cubic-bezier(.2,.8,.2,1) both}
+ .ed>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+ .ed>:nth-child(2){animation-delay:.05s}.ed>:nth-child(3){animation-delay:.1s}.ed>:nth-child(4){animation-delay:.15s}.ed>:nth-child(5){animation-delay:.2s}.ed>:nth-child(6){animation-delay:.25s}.ed>:nth-child(7){animation-delay:.3s}.ed>:nth-child(n+8){animation-delay:.35s}
+ .pvbar{animation:fade .6s .2s both}
+ .stage{animation:pop .7s .15s cubic-bezier(.2,.8,.2,1) both}
+ .stage.swap{animation:swap .45s cubic-bezier(.2,.8,.2,1)}
+ details[open]>.bd{animation:fd .3s ease both}
+ summary{transition:background-color .2s}
+ summary:hover{background:rgba(255,255,255,.03)}
+ details{transition:border-color .2s}
+ details:hover{border-color:#3d3d3d}
+ .btn{transition:transform .15s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,box-shadow .25s}
+ .btn:hover{transform:translateY(-1px)}
+ .btn:active{transform:translateY(0) scale(.97)}
+ .btn.pri:hover{box-shadow:0 8px 22px rgba(255,107,53,.35)}
+ #bPdf{animation:dn .5s backwards,glow 2.4s 1.2s ease-in-out 2}
+ .tcard{transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s}
+ .tcard:hover{transform:translateY(-3px)}
+ .tmini{transition:box-shadow .2s}
+ .tcard:hover .tmini{box-shadow:0 8px 18px rgba(0,0,0,.45)}
+ .sw{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+ .sw:hover{transform:scale(1.14)}
+ .chip{transition:background-color .2s,color .2s}
+ .it.new{animation:up .35s cubic-bezier(.2,.8,.2,1) both}
+ .tot .big span:last-child{display:inline-block}
+ .tot .big .bump{animation:bump .45s ease}
+ .ov.on{animation:fade .2s ease}
+ .ov.on .sheet{animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
+ .hrow{animation:up .3s both}
+ .enter{animation:fd .3s ease both}
+ input,select,textarea{transition:border-color .2s,box-shadow .2s}
+ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(255,107,53,.18)}
+ .drop img{animation:pop .4s both}
+}
+</style>
+</head>
+<body class="v-ed">
+<div class="app">
+<header>
+ <div class="brand">
+  <img src="icon.svg" width="34" height="34" alt="">
+  <div><b>Invoicely</b><small>Invoice rapi, pembayaran lebih cepat</small></div>
+ </div>
+ <button class="btn hide-sm" id="bNew" type="button">Baru</button>
+ <button class="btn" id="bHist" type="button">Riwayat</button>
+ <button class="btn hide-sm" id="bSave" type="button">Simpan</button>
+ <button class="btn pri hide-sm" id="bPdf" type="button">Unduh PDF</button>
+</header>
+<div class="main">
+<form class="ed" id="ed" autocomplete="off" onsubmit="return false">
+ <p class="note" id="sampleNote">Data di bawah hanya contoh. Ganti dengan data usaha Anda, preview berubah saat Anda mengetik.</p>
+
+ <details open><summary><i>1</i>Usaha Anda</summary><div class="bd">
+  <div class="drop"><span id="logoBox"><span class="ph">Logo</span></span><div>Logo perusahaan, PT, CV atau toko (PNG/JPG)</div>
+   <span class="btn sm file">Unggah<input type="file" accept="image/*" id="logoIn" aria-label="Unggah logo"></span>
+   <button class="btn sm dg" type="button" data-act="clearLogo">Hapus</button></div>
+  <label>Nama usaha<input id="biz-name" data-k="biz.name" placeholder="PT Sumber Rejeki"></label>
+  <label>Alamat<textarea id="biz-addr" data-k="biz.addr" rows="2"></textarea></label>
+  <div class="g2">
+   <label>Telepon / WA<input id="biz-phone" data-k="biz.phone" inputmode="tel"></label>
+   <label>Email<input id="biz-email" data-k="biz.email" inputmode="email"></label>
+  </div>
+  <div class="g2">
+   <label>Website<input id="biz-web" data-k="biz.web"></label>
+   <label>NPWP (opsional)<input id="biz-tax" data-k="biz.tax"></label>
+  </div>
+ </div></details>
+
+ <details open><summary><i>2</i>Klien</summary><div class="bd">
+  <label>Nama klien / perusahaan<input id="cli-name" data-k="cli.name" list="cliList"></label>
+  <datalist id="cliList"></datalist>
+  <label>Alamat<textarea id="cli-addr" data-k="cli.addr" rows="2"></textarea></label>
+  <div class="g2">
+   <label>Telepon<input id="cli-phone" data-k="cli.phone" inputmode="tel"></label>
+   <label>Email<input id="cli-email" data-k="cli.email" inputmode="email"></label>
+  </div>
+ </div></details>
+
+ <details open><summary><i>3</i>Detail dokumen</summary><div class="bd">
+  <div class="g2">
+   <label>Jenis dokumen<select id="doc-type" data-k="doc.type">
+    <option>INVOICE</option><option>PROFORMA INVOICE</option><option>FAKTUR</option><option>KUITANSI</option><option>NOTA</option><option>PENAWARAN HARGA</option>
+   </select></label>
+   <label>Nomor<input id="doc-no" data-k="doc.no"></label>
+  </div>
+  <div class="g2">
+   <label>Tanggal<input type="date" id="doc-date" data-k="doc.date"></label>
+   <label>Jatuh tempo<input type="date" id="doc-due" data-k="doc.due"></label>
+  </div>
+  <div class="g2">
+   <label>Mata uang<select id="doc-cur" data-k="doc.cur">
+    <option value="IDR">IDR (Rp)</option><option value="USD">USD ($)</option><option value="SGD">SGD</option><option value="MYR">MYR (RM)</option><option value="EUR">EUR (€)</option><option value="SAR">SAR</option><option value="JPY">JPY (¥)</option>
+   </select></label>
+   <label>Status<select id="doc-status" data-k="doc.status">
+    <option value="unpaid">Belum dibayar</option><option value="partial">Dibayar sebagian</option><option value="paid">Lunas</option><option value="none">Tanpa status</option>
+   </select></label>
+  </div>
+  <label>Referensi / No. PO (opsional)<input id="doc-ref" data-k="doc.ref"></label>
+ </div></details>
+
+ <details open><summary><i>4</i>Barang / jasa</summary><div class="bd">
+  <div id="items" class="bd" style="padding:0"></div>
+  <button class="btn ac" type="button" data-act="addItem">+ Tambah item</button>
+ </div></details>
+
+ <details open><summary><i>5</i>Diskon, pajak, ongkir</summary><div class="bd">
+  <div class="g3">
+   <label>Diskon<input type="number" inputmode="decimal" min="0" id="disc-v" data-k="disc.v"></label>
+   <label>Jenis<select id="disc-t" data-k="disc.t"><option value="%">Persen (%)</option><option value="n">Nominal</option></select></label>
+   <label>Ongkir / biaya lain<input type="number" inputmode="decimal" min="0" id="ship" data-k="ship"></label>
+  </div>
+  <div class="g3">
+   <label>Nama pajak<input id="tax-n" data-k="tax.n"></label>
+   <label>Pajak (%)<input type="number" inputmode="decimal" min="0" id="tax-v" data-k="tax.v"></label>
+   <label>Uang muka / dibayar<input type="number" inputmode="decimal" min="0" id="dp" data-k="dp"></label>
+  </div>
+  <div class="tot" id="totBox"></div>
+  <label style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink)"><input type="checkbox" id="words" data-k="words" style="width:22px;min-height:22px"> Tampilkan terbilang (khusus Rupiah)</label>
+ </div></details>
+
+ <details open><summary><i>6</i>Rekening pembayaran</summary><div class="bd">
+  <div id="banks" class="bd" style="padding:0"></div>
+  <button class="btn ac" type="button" data-act="addBank">+ Tambah rekening / e-wallet</button>
+ </div></details>
+
+ <details><summary><i>7</i>Catatan dan syarat</summary><div class="bd">
+  <label>Catatan untuk klien<textarea id="notes" data-k="notes" rows="2"></textarea></label>
+  <label>Syarat dan ketentuan<textarea id="terms" data-k="terms" rows="3"></textarea></label>
+ </div></details>
+
+ <details><summary><i>8</i>Tanda tangan</summary><div class="bd">
+  <div class="drop"><span id="signBox"><span class="ph">TTD</span></span><div>Gambar langsung atau unggah foto tanda tangan / stempel</div></div>
+  <div class="row">
+   <button class="btn sm" type="button" data-act="drawSign">Gambar tanda tangan</button>
+   <span class="btn sm file">Unggah gambar<input type="file" accept="image/*" id="signIn" aria-label="Unggah tanda tangan"></span>
+   <button class="btn sm dg" type="button" data-act="clearSign">Hapus</button>
+  </div>
+  <div class="g2">
+   <label>Nama penanda tangan<input id="sign-name" data-k="sign.name"></label>
+   <label>Jabatan<input id="sign-job" data-k="sign.job"></label>
+  </div>
+ </div></details>
+
+ <details id="dTpl"><summary><i>9</i>Desain invoice</summary><div class="bd">
+  <div class="lb" style="font-size:13px;color:var(--mu)">Pilih desain</div>
+  <div class="tgrid" id="tpls"></div>
+  <label>Font<select id="doc-font" data-k="doc.font">
+   <option value="auto">Ikut desain</option><option value="sans">Modern</option><option value="serif">Elegan (serif)</option><option value="bulat">Bulat ramah</option><option value="formal">Formal</option>
+  </select></label>
+  <div class="lb" style="font-size:13px;color:var(--mu)">Warna</div>
+  <div class="chips" id="cols"></div>
+  <label>Warna sendiri<input type="color" id="doc-color" data-k="doc.color"></label>
+ </div></details>
+
+ <details><summary><i>↓</i>Cadangan data</summary><div class="bd">
+  <p class="note" style="margin:0">Semua data hanya tersimpan di browser perangkat ini. Unduh cadangan agar tidak hilang atau untuk pindah perangkat.</p>
+  <div class="row">
+   <button class="btn sm" type="button" data-act="export">Unduh cadangan (.json)</button>
+   <span class="btn sm file">Pulihkan cadangan<input type="file" accept=".json,application/json" id="importIn" aria-label="Pulihkan cadangan"></span>
+  </div>
+ </div></details>
+</form>
+
+<section class="pv" aria-label="Preview invoice">
+ <div class="pvbar"><span>Preview A4, sama persis dengan PDF</span>
+  <span class="row"><button class="btn sm" type="button" id="bShare">Bagikan</button><a class="btn sm" id="bWa" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a><button class="btn sm" type="button" id="bCopy">Salin teks</button></span></div>
+ <div class="stage" id="stage"><div class="scaler" id="scaler"></div></div>
+</section>
+</div>
+</div>
+
+<nav class="tabs" aria-label="Navigasi">
+ <button class="btn on" type="button" id="tEd">Isi data</button>
+ <button class="btn" type="button" id="tPv">Preview</button>
+ <button class="btn" type="button" id="tSave">Simpan</button>
+ <button class="btn pri" type="button" id="tPdf">PDF</button>
+</nav>
+
+<div class="ov" id="ovHist"><div class="sheet">
+ <div class="row" style="justify-content:space-between;align-items:center"><h2>Riwayat invoice</h2><button class="btn ic" type="button" data-close aria-label="Tutup">✕</button></div>
+ <p class="note">Tersimpan di perangkat ini. Ketuk untuk membuka dan mengedit.</p>
+ <input id="hSearch" placeholder="Cari nomor atau nama klien" style="margin-bottom:8px">
+ <div id="hList"></div>
+ <button class="btn ac" type="button" id="bNew2" style="width:100%;margin-top:12px">+ Buat invoice baru</button>
+</div></div>
+
+<div class="ov" id="ovSign"><div class="sheet">
+ <h2>Gambar tanda tangan</h2><p class="note">Gunakan jari atau mouse di kotak putih.</p>
+ <canvas id="pad" width="600" height="200"></canvas>
+ <div class="row" style="margin-top:12px"><button class="btn" type="button" id="padClr">Ulangi</button><button class="btn" type="button" data-close>Batal</button><button class="btn pri" type="button" id="padOk">Pakai</button></div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="pdfHost" aria-hidden="true"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pad2 = n => String(n).padStart(2, '0');
+const today = (add = 0) => { const d = new Date(); d.setDate(d.getDate() + add); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const br = v => esc(v).replace(/\n/g, '<br>');
+const img = v => typeof v === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,/.test(v) ? v : '';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+const COLORS = ['#3b4fd8', '#e8551f', '#0d7680', '#1f8a4c', '#c2410c', '#be123c', '#7c3aed', '#0f172a', '#b45309'];
+const TPLS = [['modern', 'Modern'], ['klasik', 'Klasik'], ['minimal', 'Minimal'], ['elegan', 'Elegan'], ['tegas', 'Tegas'], ['korporat', 'Korporat'], ['sidebar', 'Sidebar'], ['kreatif', 'Kreatif']];
+const FONTS = {
+  sans: ["'Red Hat Display',Arial,sans-serif", "'Red Hat Text',Arial,sans-serif"],
+  serif: ["'Playfair Display',Georgia,serif", "'Lora',Georgia,serif"],
+  bulat: ["'Nunito',Arial,sans-serif", "'Nunito',Arial,sans-serif"],
+  formal: ["'IBM Plex Sans',Arial,sans-serif", "'IBM Plex Sans',Arial,sans-serif"]
+};
+const fontOf = s => FONTS[s.doc.font] || (s.doc.tpl === 'elegan' ? FONTS.serif : FONTS.sans);
+
+function nextNo(type) {
+  const seq = store.get('inv.seq', 0) + 1;
+  const pre = { 'INVOICE': 'INV', 'PROFORMA INVOICE': 'PRO', 'FAKTUR': 'FKT', 'KUITANSI': 'KWT', 'NOTA': 'NT', 'PENAWARAN HARGA': 'QUO' }[type] || 'INV';
+  const d = new Date();
+  return `${pre}/${d.getFullYear()}${pad2(d.getMonth() + 1)}/${String(seq).padStart(3, '0')}`;
+}
+function bumpSeq() { store.set('inv.seq', store.get('inv.seq', 0) + 1); }
+
+function sample() {
+  return {
+    id: uid(), sample: true,
+    biz: { logo: '', name: 'Studio Kreatif Nusantara', addr: 'Jl. Merdeka No. 12, Bandung 40111', phone: '0812-5550-1234', email: 'halo@studiokreatif.id', web: 'studiokreatif.id', tax: '' },
+    cli: { name: 'PT Maju Jaya Abadi', addr: 'Jl. Sudirman Kav. 5, Jakarta Selatan', phone: '021-555-0199', email: 'finance@majujaya.co.id' },
+    doc: { type: 'INVOICE', no: nextNo('INVOICE'), date: today(), due: today(14), cur: 'IDR', status: 'unpaid', ref: '', color: '#3b4fd8', tpl: 'modern', font: 'auto' },
+    items: [
+      { d: 'Desain logo dan identitas merek', s: 'Termasuk 3 konsep dan 2 kali revisi', q: 1, u: 'paket', p: 3500000 },
+      { d: 'Desain kartu nama 2 sisi', s: '', q: 2, u: 'desain', p: 450000 },
+      { d: 'Cetak brosur A5', s: 'Art paper 150 gsm', q: 500, u: 'lbr', p: 1800 }
+    ],
+    disc: { v: 5, t: '%' }, tax: { n: 'PPN', v: 11 }, ship: 0, dp: 1000000, words: true,
+    banks: [{ b: 'Bank BCA', n: '123 456 7890', h: 'Studio Kreatif Nusantara' }, { b: 'Bank Mandiri', n: '130 00 1234567 8', h: 'Studio Kreatif Nusantara' }],
+    notes: 'Terima kasih atas kepercayaan Anda.',
+    terms: 'Pembayaran paling lambat sesuai tanggal jatuh tempo. Mohon cantumkan nomor invoice pada berita transfer.',
+    sign: { img: '', name: 'Rina Kartika', job: 'Pemilik' }
+  };
+}
+function fresh() {
+  const p = store.get('inv.prof', null);
+  const s = sample();
+  s.sample = false;
+  s.cli = { name: '', addr: '', phone: '', email: '' };
+  s.items = [{ d: '', s: '', q: 1, u: '', p: 0 }];
+  s.disc = { v: 0, t: '%' }; s.ship = 0; s.dp = 0; s.notes = '';
+  if (p) Object.assign(s, JSON.parse(JSON.stringify(p)));
+  else { s.biz = { logo: '', name: '', addr: '', phone: '', email: '', web: '', tax: '' }; s.banks = [{ b: '', n: '', h: '' }]; s.sign = { img: '', name: '', job: '' }; s.terms = ''; s.tax = { n: 'PPN', v: 0 }; }
+  s.doc.no = nextNo(s.doc.type); s.doc.date = today(); s.doc.due = today(14); s.doc.status = 'unpaid'; s.doc.ref = '';
+  return s;
+}
+
+let state;
+const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
+const set = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => a[k], o); t[last] = v; };
+
+/* ---------- hitung ---------- */
+function calc(s) {
+  const sub = s.items.reduce((a, i) => a + (+i.q || 0) * (+i.p || 0), 0);
+  const disc = s.disc.t === '%' ? sub * (+s.disc.v || 0) / 100 : (+s.disc.v || 0);
+  const base = Math.max(0, sub - disc);
+  const tax = base * (+s.tax.v || 0) / 100;
+  const total = base + tax + (+s.ship || 0);
+  const paid = s.doc.status === 'paid' ? total : (+s.dp || 0);
+  return { sub, disc, tax, total, paid, due: Math.max(0, total - paid) };
+}
+const fmtCache = {};
+function money(v, cur) {
+  const k = cur || 'IDR';
+  fmtCache[k] = fmtCache[k] || new Intl.NumberFormat('id-ID', { style: 'currency', currency: k, minimumFractionDigits: 0, maximumFractionDigits: (k === 'IDR' || k === 'JPY') ? 0 : 2 });
+  return fmtCache[k].format(Math.round((+v || 0) * 100) / 100);
+}
+const num = v => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(+v || 0);
+function dateID(s) { if (!s) return '-'; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function terbilang(n) {
+  n = Math.floor(Math.abs(n));
+  const a = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+  if (n < 12) return a[n];
+  if (n < 20) return terbilang(n - 10) + ' belas';
+  if (n < 100) return terbilang(Math.floor(n / 10)) + ' puluh ' + terbilang(n % 10);
+  if (n < 200) return 'seratus ' + terbilang(n - 100);
+  if (n < 1000) return terbilang(Math.floor(n / 100)) + ' ratus ' + terbilang(n % 100);
+  if (n < 2000) return 'seribu ' + terbilang(n - 1000);
+  if (n < 1e6) return terbilang(Math.floor(n / 1000)) + ' ribu ' + terbilang(n % 1000);
+  if (n < 1e9) return terbilang(Math.floor(n / 1e6)) + ' juta ' + terbilang(n % 1e6);
+  if (n < 1e12) return terbilang(Math.floor(n / 1e9)) + ' miliar ' + terbilang(n % 1e9);
+  return terbilang(Math.floor(n / 1e12)) + ' triliun ' + terbilang(n % 1e12);
+}
+const words = n => { const t = terbilang(n).replace(/\s+/g, ' ').trim() || 'nol'; return t[0].toUpperCase() + t.slice(1) + ' rupiah'; };
+function tint(hex, a) { const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.replace(/./g, c => c + c) : h, 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
+
+/* ---------- kertas invoice ---------- */
+function paper(s) {
+  const t = calc(s), c = s.doc.cur, m = v => money(v, c);
+  const color = /^#[0-9a-f]{6}$/i.test(s.doc.color) ? s.doc.color : '#3b4fd8';
+  const tpl = TPLS.some(x => x[0] === s.doc.tpl) ? s.doc.tpl : 'modern';
+  const logo = img(s.biz.logo) ? `<div class="lgw"><img class="lg" src="${img(s.biz.logo)}" alt=""></div>` : '';
+  const info = [br(s.biz.addr), [esc(s.biz.phone), esc(s.biz.email)].filter(Boolean).join(' · '), [esc(s.biz.web), s.biz.tax ? 'NPWP ' + esc(s.biz.tax) : ''].filter(Boolean).join(' · ')].filter(Boolean).join('<br>');
+  const st = { unpaid: ['BELUM LUNAS', '#c2410c'], partial: ['DIBAYAR SEBAGIAN', '#b45309'], paid: ['LUNAS', '#15803d'], none: null }[s.doc.status];
+  const isQuo = s.doc.type === 'PENAWARAN HARGA';
+  const rows = s.items.filter(i => i.d || +i.p || i.s).map((i, n) => `<tr><td>${n + 1}</td><td><b>${esc(i.d)}</b>${i.s ? `<div class="sub">${br(i.s)}</div>` : ''}</td><td class="r">${num(i.q)} ${esc(i.u)}</td><td class="r">${m(i.p)}</td><td class="r"><b>${m((+i.q || 0) * (+i.p || 0))}</b></td></tr>`).join('') || `<tr><td></td><td style="color:#9aa1b2">Belum ada item</td><td></td><td></td><td></td></tr>`;
+  const tr = (l, v, cls = '') => `<tr class="${cls}"><td>${l}</td><td>${v}</td></tr>`;
+  const tot = [
+    tr('Subtotal', m(t.sub)),
+    t.disc ? tr(`Diskon${s.disc.t === '%' ? ` (${num(s.disc.v)}%)` : ''}`, '− ' + m(t.disc)) : '',
+    +s.tax.v ? tr(`${esc(s.tax.n || 'Pajak')} (${num(s.tax.v)}%)`, m(t.tax)) : '',
+    +s.ship ? tr('Ongkir / biaya lain', m(s.ship)) : '',
+    tr('Total', m(t.total), 'gt'),
+    !isQuo && t.paid && s.doc.status !== 'paid' ? tr('Sudah dibayar', '− ' + m(t.paid)) : '',
+    !isQuo && t.paid && s.doc.status !== 'paid' ? tr('Sisa tagihan', m(t.due), 'due') : ''
+  ].join('');
+  const banks = s.banks.filter(b => b.b || b.n).map(b => `<div class="bk"><b>${esc(b.b)}</b><div class="no">${esc(b.n)}</div><span>a.n. ${esc(b.h)}</span></div>`).join('');
+  const sig = img(s.sign.img) ? `<img src="${img(s.sign.img)}" alt="">` : '<div class="sp"></div>';
+  const showWords = s.words && c === 'IDR' && t.total > 0;
+  const [fh, fb] = fontOf(s);
+  return `<div class="paper tp-${tpl}" style="--ac:${color};--tint:${tint(color, .08)};--fh:${fh};--fb:${fb}"><div class="deco"></div>
+  <div class="hd"><div class="biz">${logo}<div><div class="bn">${esc(s.biz.name) || 'Nama usaha Anda'}</div><div class="bi">${info}</div></div></div>
+  <div class="ttl"><div class="dt">${esc(s.doc.type)}</div><table class="meta">
+   <tr><td>No.</td><td>${esc(s.doc.no)}</td></tr><tr><td>Tanggal</td><td>${dateID(s.doc.date)}</td></tr>
+   ${s.doc.due ? `<tr><td>${isQuo ? 'Berlaku s.d.' : 'Jatuh tempo'}</td><td>${dateID(s.doc.due)}</td></tr>` : ''}
+   ${s.doc.ref ? `<tr><td>Ref.</td><td>${esc(s.doc.ref)}</td></tr>` : ''}</table></div></div>
+  <div class="pt"><div><div class="lb">${isQuo ? 'Kepada' : 'Ditagihkan kepada'}</div><div class="cn">${esc(s.cli.name) || '-'}</div><div class="bi">${[br(s.cli.addr), [esc(s.cli.phone), esc(s.cli.email)].filter(Boolean).join(' · ')].filter(Boolean).join('<br>')}</div></div>
+  ${st && !isQuo ? `<span class="badge" style="background:${tint(st[1], .12)};color:${st[1]}">${st[0]}</span>` : ''}</div>
+  <table class="items"><thead><tr><th>No</th><th>Deskripsi</th><th class="r">Qty</th><th class="r">Harga</th><th class="r">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="sum avoid"><div class="words">${showWords ? `<b>Terbilang</b>${words(s.doc.status === 'paid' || !t.paid ? t.total : t.due)}` : ''}</div><table class="tt">${tot}</table></div>
+  <div class="ft avoid"><div class="pay">${banks ? `<div class="lb">${isQuo ? 'Rekening pembayaran' : 'Silakan transfer ke'}</div>${banks}` : ''}</div>
+   <div class="sg"><div class="bi">${(c => c ? esc(c) + ', ' : '')(s.biz.addr.split('\n')[0].split(',').pop().replace(/\d+/g, '').trim())}${dateID(s.doc.date)}</div>${sig}<div class="nm">${esc(s.sign.name) || '&nbsp;'}</div><div class="jb">${esc(s.sign.job)}</div></div></div>
+  ${s.notes ? `<div class="nt avoid"><div class="lb">Catatan</div>${br(s.notes)}</div>` : ''}
+  ${s.terms ? `<div class="nt avoid"><div class="lb">Syarat dan ketentuan</div>${br(s.terms)}</div>` : ''}
+  ${s.doc.status === 'paid' && !isQuo ? `<div class="stamp" style="color:#15803d">LUNAS</div>` : ''}
+  <div class="bot"></div></div>`;
+}
+
+/* ---------- render ---------- */
+const scaler = $('scaler'), stage = $('stage');
+function fit() {
+  const w = stage.clientWidth || 794, k = Math.min(1, w / 794);
+  scaler.style.transform = `scale(${k})`;
+  stage.style.height = (scaler.firstElementChild?.offsetHeight || 1123) * k + 'px';
+}
+const ro = new ResizeObserver(fit); ro.observe(stage);
+let raf = 0, saveT = 0, thT = 0;
+function render() {
+  clearTimeout(raf);
+  raf = setTimeout(() => {
+    scaler.innerHTML = paper(state); fit(); renderTot(); renderAmts(); updateWa();
+    clearTimeout(thT); thT = setTimeout(renderPickers, 350);
+  }, 16);
+  clearTimeout(saveT); saveT = setTimeout(() => store.set('inv.draft', state), 400);
+}
+let lastTotal = null;
+function renderTot() {
+  const t = calc(state), m = v => money(v, state.doc.cur);
+  $('totBox').innerHTML = `<div><span>Subtotal</span><span>${m(t.sub)}</span></div>${t.disc ? `<div><span>Diskon</span><span>− ${m(t.disc)}</span></div>` : ''}${t.tax ? `<div><span>Pajak</span><span>${m(t.tax)}</span></div>` : ''}${+state.ship ? `<div><span>Ongkir</span><span>${m(state.ship)}</span></div>` : ''}<div class="big"><span>Total</span><span class="${lastTotal !== null && lastTotal !== t.total ? 'bump' : ''}">${m(t.total)}</span></div>${t.paid && state.doc.status !== 'paid' ? `<div><span>Sisa tagihan</span><span>${m(t.due)}</span></div>` : ''}`;
+  lastTotal = t.total;
+}
+function renderAmts() { state.items.forEach((i, n) => { const el = $('amt-' + n); if (el) el.textContent = money((+i.q || 0) * (+i.p || 0), state.doc.cur); }); }
+function renderItems() {
+  $('items').innerHTML = state.items.map((i, n) => `<div class="it">
+   <div class="top"><span>Item ${n + 1}</span>
+    <button class="btn sm ic" type="button" data-act="up" data-i="${n}" aria-label="Naikkan item ${n + 1}" ${n ? '' : 'disabled'}>↑</button>
+    <button class="btn sm ic" type="button" data-act="dupItem" data-i="${n}" aria-label="Duplikat item ${n + 1}">⧉</button>
+    <button class="btn sm ic dg" type="button" data-act="delItem" data-i="${n}" aria-label="Hapus item ${n + 1}">✕</button></div>
+   <input id="it-${n}-d" data-k="items.${n}.d" placeholder="Nama barang atau jasa" aria-label="Deskripsi item ${n + 1}">
+   <input id="it-${n}-s" data-k="items.${n}.s" placeholder="Keterangan tambahan (opsional)" aria-label="Keterangan item ${n + 1}">
+   <div class="g3"><label>Jumlah<input type="number" inputmode="decimal" min="0" id="it-${n}-q" data-k="items.${n}.q"></label>
+   <label>Satuan<input id="it-${n}-u" data-k="items.${n}.u" placeholder="pcs"></label>
+   <label>Harga satuan<input type="number" inputmode="decimal" min="0" id="it-${n}-p" data-k="items.${n}.p"></label></div>
+   <div class="amt" id="amt-${n}"></div></div>`).join('');
+  fill($('items'));
+}
+function renderBanks() {
+  $('banks').innerHTML = state.banks.map((b, n) => `<div class="it">
+   <div class="top"><span>Rekening ${n + 1}</span><button class="btn sm ic dg" type="button" data-act="delBank" data-i="${n}" aria-label="Hapus rekening ${n + 1}">✕</button></div>
+   <div class="g2"><label>Bank / e-wallet<input id="bk-${n}-b" data-k="banks.${n}.b" placeholder="Bank BRI, DANA, OVO"></label>
+   <label>Nomor rekening<input id="bk-${n}-n" data-k="banks.${n}.n" inputmode="numeric"></label></div>
+   <label>Atas nama<input id="bk-${n}-h" data-k="banks.${n}.h"></label></div>`).join('');
+  fill($('banks'));
+}
+function renderPickers() {
+  if ($('dTpl').open) $('tpls').innerHTML = TPLS.map(([k, l]) => `<button class="tcard" type="button" data-act="tpl" data-v="${k}" aria-pressed="${state.doc.tpl === k}" aria-label="Desain ${l}"><span class="tmini"><span class="tsc">${paper({ ...state, doc: { ...state.doc, tpl: k } })}</span></span>${l}</button>`).join('');
+  $('cols').innerHTML = COLORS.map(c => `<button class="sw" type="button" data-act="col" data-v="${c}" style="background:${c}" aria-label="Warna ${c}" aria-pressed="${state.doc.color === c}"></button>`).join('');
+}
+function renderImgs() {
+  $('logoBox').innerHTML = img(state.biz.logo) ? `<img src="${img(state.biz.logo)}" alt="Logo">` : '<span class="ph">Logo</span>';
+  $('signBox').innerHTML = img(state.sign.img) ? `<img src="${img(state.sign.img)}" alt="Tanda tangan">` : '<span class="ph">TTD</span>';
+}
+function fill(root) {
+  root.querySelectorAll('[data-k]').forEach(el => {
+    const v = get(state, el.dataset.k);
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+  });
+}
+function renderAll() {
+  renderItems(); renderBanks(); renderPickers(); renderImgs(); fill($('ed'));
+  $('sampleNote').hidden = !state.sample;
+  const names = [...new Set(store.get('inv.list', []).map(x => x.data.cli.name).filter(Boolean))];
+  $('cliList').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
+  render();
+}
+
+/* ---------- input ---------- */
+$('ed').addEventListener('input', e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  let v = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.type === 'number') v = el.value === '' ? 0 : parseFloat(el.value) || 0;
+  set(state, k, v);
+  if (k === 'doc.type' && /^[A-Z]+\/\d{6}\/\d+$/.test(state.doc.no)) { state.doc.no = nextNo(v); $('doc-no').value = state.doc.no; }
+  if (k === 'doc.color') renderPickers();
+  if (k === 'doc.font' || k === 'doc.type') swapAnim();
+  if (k === 'cli.name') autofillClient(v);
+  render();
+});
+function autofillClient(name) {
+  const hit = store.get('inv.list', []).find(x => x.data.cli.name === name);
+  if (hit && !state.cli.addr) { state.cli = { ...hit.data.cli }; fill($('ed')); }
+}
+let undo = null;
+$('ed').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const i = +b.dataset.i, a = b.dataset.act;
+  if (a === 'addItem') { state.items.push({ d: '', s: '', q: 1, u: '', p: 0 }); renderItems(); markNew('items'); $('it-' + (state.items.length - 1) + '-d').focus(); }
+  if (a === 'delItem') { undo = { k: 'items', i, v: state.items[i] }; state.items.splice(i, 1); if (!state.items.length) state.items.push({ d: '', s: '', q: 1, u: '', p: 0 }); renderItems(); toast('Item dihapus', 'Urungkan'); }
+  if (a === 'dupItem') { state.items.splice(i + 1, 0, { ...state.items[i] }); renderItems(); }
+  if (a === 'up' && i > 0) { [state.items[i - 1], state.items[i]] = [state.items[i], state.items[i - 1]]; renderItems(); }
+  if (a === 'addBank') { state.banks.push({ b: '', n: '', h: state.biz.name || '' }); renderBanks(); markNew('banks'); }
+  if (a === 'delBank') { undo = { k: 'banks', i, v: state.banks[i] }; state.banks.splice(i, 1); renderBanks(); toast('Rekening dihapus', 'Urungkan'); }
+  if (a === 'tpl') { state.doc.tpl = b.dataset.v; renderPickers(); swapAnim(); }
+  if (a === 'col') { state.doc.color = b.dataset.v; $('doc-color').value = b.dataset.v; renderPickers(); swapAnim(); }
+  if (a === 'clearLogo') { state.biz.logo = ''; renderImgs(); }
+  if (a === 'clearSign') { state.sign.img = ''; renderImgs(); }
+  if (a === 'drawSign') openSign();
+  if (a === 'export') exportData();
+  render();
+});
+
+function readImage(file, max) {
+  return new Promise((ok, no) => {
+    if (!file || !/^image\//.test(file.type)) return no(new Error('Pilih file gambar (PNG atau JPG).'));
+    const r = new FileReader();
+    r.onerror = () => no(new Error('Gambar tidak bisa dibaca.'));
+    r.onload = () => {
+      const im = new Image();
+      im.onerror = () => no(new Error('Format gambar tidak didukung.'));
+      im.onload = () => {
+        const k = Math.min(1, max / Math.max(im.width, im.height));
+        const cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        ok(cv.toDataURL('image/png'));
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+$('logoIn').addEventListener('change', async e => {
+  try { state.biz.logo = await readImage(e.target.files[0], 480); renderImgs(); render(); toast('Logo terpasang'); } catch (err) { toast(err.message); }
+  e.target.value = '';
+});
+$('signIn').addEventListener('change', async e => {
+  try { state.sign.img = await readImage(e.target.files[0], 480); renderImgs(); render(); } catch (err) { toast(err.message); }
+  e.target.value = '';
+});
+
+/* ---------- tanda tangan ---------- */
+const padEl = $('pad'), pctx = padEl.getContext('2d');
+let drawing = false, drew = false;
+function openSign() { $('ovSign').classList.add('on'); const r = padEl.getBoundingClientRect(); padEl.width = r.width * 2; padEl.height = r.height * 2; pctx.lineWidth = 5; pctx.lineCap = pctx.lineJoin = 'round'; pctx.strokeStyle = '#0f1a4a'; drew = false; }
+const pt = e => { const r = padEl.getBoundingClientRect(); return [(e.clientX - r.left) * 2, (e.clientY - r.top) * 2]; };
+padEl.addEventListener('pointerdown', e => { drawing = true; padEl.setPointerCapture(e.pointerId); pctx.beginPath(); pctx.moveTo(...pt(e)); });
+padEl.addEventListener('pointermove', e => { if (!drawing) return; pctx.lineTo(...pt(e)); pctx.stroke(); drew = true; });
+padEl.addEventListener('pointerup', () => drawing = false);
+$('padClr').onclick = () => { pctx.clearRect(0, 0, padEl.width, padEl.height); drew = false; };
+$('padOk').onclick = () => {
+  if (!drew) return toast('Gambar tanda tangan dulu');
+  state.sign.img = padEl.toDataURL('image/png'); $('ovSign').classList.remove('on'); renderImgs(); render();
+};
+document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) o.classList.remove('on'); }));
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.ov.on').forEach(o => o.classList.remove('on')); });
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg, actLabel) {
+  const t = $('toast'); t.textContent = msg;
+  if (actLabel && undo) {
+    const b = document.createElement('button'); b.textContent = ' · ' + actLabel; b.style.cssText = 'background:none;border:0;font-weight:800;text-decoration:underline;color:inherit;pointer-events:auto';
+    b.onclick = () => { if (!undo) return; state[undo.k].splice(undo.i, 0, undo.v); undo = null; renderAll(); t.classList.remove('on'); };
+    t.appendChild(b); t.style.pointerEvents = 'auto';
+  } else t.style.pointerEvents = 'none';
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4000);
+}
+
+/* ---------- simpan & riwayat ---------- */
+function saveInvoice() {
+  const list = store.get('inv.list', []);
+  state.sample = false;
+  const idx = list.findIndex(x => x.id === state.id);
+  const rec = { id: state.id, at: Date.now(), data: JSON.parse(JSON.stringify(state)) };
+  if (idx >= 0) list[idx] = rec; else { list.unshift(rec); bumpSeq(); }
+  const { biz, banks, sign, terms, tax, doc } = state;
+  const ok = store.set('inv.list', list) && store.set('inv.prof', { biz, banks, sign, terms, tax, words: state.words, doc: { ...doc } });
+  $('sampleNote').hidden = true;
+  toast(ok ? 'Tersimpan di perangkat ini' : 'Gagal menyimpan: memori browser penuh atau diblokir');
+}
+function newInvoice() {
+  state = fresh(); renderAll(); document.querySelectorAll('.ov.on').forEach(o => o.classList.remove('on'));
+  setView('ed'); $('ed').scrollTop = 0; toast('Invoice baru dibuat');
+}
+let armed = null;
+function renderHist() {
+  const q = $('hSearch').value.toLowerCase();
+  const list = store.get('inv.list', []).filter(x => !q || (x.data.doc.no + ' ' + x.data.cli.name).toLowerCase().includes(q));
+  $('hList').innerHTML = list.length ? list.map(x => {
+    const s = x.data, t = calc(s);
+    const st = { unpaid: 'Belum dibayar', partial: 'Sebagian', paid: 'Lunas', none: '' }[s.doc.status];
+    return `<div class="hrow"><div class="tx"><b>${esc(s.doc.no)} · ${esc(s.cli.name || 'Tanpa nama')}</b><span>${esc(s.doc.type)} · ${dateID(s.doc.date)} · ${money(t.total, s.doc.cur)}${st ? ' · ' + st : ''}</span></div>
+     <button class="btn sm" type="button" data-h="open" data-id="${esc(x.id)}">Buka</button>
+     <button class="btn sm" type="button" data-h="dup" data-id="${esc(x.id)}">Duplikat</button>
+     <button class="btn sm dg" type="button" data-h="del" data-id="${esc(x.id)}">${armed === x.id ? 'Yakin?' : 'Hapus'}</button></div>`;
+  }).join('') : `<p class="note">${q ? 'Tidak ada yang cocok.' : 'Belum ada invoice tersimpan. Tekan Simpan setelah mengisi invoice.'}</p>`;
+}
+$('hSearch').addEventListener('input', renderHist);
+$('hList').addEventListener('click', e => {
+  const b = e.target.closest('[data-h]'); if (!b) return;
+  const list = store.get('inv.list', []), rec = list.find(x => x.id === b.dataset.id); if (!rec) return;
+  if (b.dataset.h === 'open') { state = JSON.parse(JSON.stringify(rec.data)); renderAll(); $('ovHist').classList.remove('on'); toast('Dibuka: ' + state.doc.no); }
+  if (b.dataset.h === 'dup') { state = JSON.parse(JSON.stringify(rec.data)); state.id = uid(); state.doc.no = nextNo(state.doc.type); state.doc.date = today(); state.doc.due = today(14); state.doc.status = 'unpaid'; renderAll(); $('ovHist').classList.remove('on'); toast('Salinan dibuat, nomor baru ' + state.doc.no); }
+  if (b.dataset.h === 'del') {
+    if (armed !== rec.id) { armed = rec.id; renderHist(); return; }
+    armed = null; store.set('inv.list', list.filter(x => x.id !== rec.id)); renderHist(); toast('Invoice dihapus dari riwayat');
+  }
+});
+$('bHist').onclick = () => { armed = null; renderHist(); $('ovHist').classList.add('on'); };
+$('bNew').onclick = $('bNew2').onclick = newInvoice;
+$('bSave').onclick = $('tSave').onclick = saveInvoice;
+
+/* ---------- PDF, unduh, bagikan ---------- */
+const inFrame = !!(window.claude && window.claude.use);
+const dlP = inFrame ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+let libP;
+function loadLib() {
+  return libP = libP || new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+    s.onload = () => ok(window.html2pdf); s.onerror = () => { libP = null; no(new Error('Gagal memuat pembuat PDF. Periksa koneksi internet.')); };
+    document.head.appendChild(s);
+  });
+}
+const fname = ext => `${state.doc.type.toLowerCase().replace(/\s+/g, '-')}-${state.doc.no.replace(/[^\w-]+/g, '-')}${state.cli.name ? '-' + state.cli.name.replace(/[^\w]+/g, '-').slice(0, 30) : ''}.${ext}`.replace(/-+/g, '-');
+async function makePdf() {
+  const h2p = await loadLib();
+  await document.fonts.ready;
+  const host = $('pdfHost'); host.innerHTML = paper(state);
+  try {
+    return await h2p().set({
+      margin: 0, image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false },
+      jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] },
+      pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', '.avoid'] }
+    }).from(host.firstElementChild).outputPdf('blob');
+  } finally { host.innerHTML = ''; }
+}
+async function saveFile(blob, name) {
+  if (inFrame) {
+    const dl = await dlP;
+    if (!dl) { toast('Unduhan tidak tersedia di tampilan ini. Buka aplikasi lewat versi web penuh.'); return false; }
+    try { await dl.save({ filename: name, data: blob }); toast('File disimpan'); return true; }
+    catch (err) { toast(err && err.code === 'declined' ? 'Unduhan dibatalkan' : 'Gagal mengunduh, coba lagi'); return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('PDF diunduh'); return true;
+}
+function replay(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function swapAnim() { replay($('stage'), 'swap'); }
+function markNew(id) { const l = $(id).lastElementChild; if (l) l.classList.add('new'); }
+const pdfBtns = () => [$('bPdf'), $('tPdf'), $('bShare')];
+function setBusy(on) { pdfBtns().forEach(b => { if (on) { b.dataset.t = b.textContent; b.classList.add('busy'); b.textContent = b.id === 'tPdf' ? '' : 'Membuat PDF'; } else if (b.dataset.t) { b.classList.remove('busy'); b.textContent = b.dataset.t; } }); }
+let busy = false;
+async function doPdf() {
+  if (busy) return; busy = true; setBusy(true);
+  try { await saveFile(await makePdf(), fname('pdf')); } catch (err) { toast(err.message || 'Gagal membuat PDF'); }
+  busy = false; setBusy(false);
+}
+$('bPdf').onclick = $('tPdf').onclick = doPdf;
+$('bShare').onclick = async () => {
+  if (busy) return; busy = true; setBusy(true);
+  try {
+    const blob = await makePdf(), file = new File([blob], fname('pdf'), { type: 'application/pdf' });
+    if (!inFrame && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: state.doc.no, text: summary() }).catch(() => {});
+    } else { await saveFile(blob, fname('pdf')); toast('Perangkat ini belum bisa berbagi langsung, PDF diunduh. Lampirkan ke chat Anda.'); }
+  } catch (err) { toast(err.message || 'Gagal membagikan'); }
+  busy = false; setBusy(false);
+};
+function summary() {
+  const t = calc(state), m = v => money(v, state.doc.cur);
+  const bank = state.banks.filter(b => b.n).map(b => `- ${b.b}: ${b.n} a.n. ${b.h}`).join('\n');
+  return `Halo ${state.cli.name || ''},\n\nBerikut ${state.doc.type.toLowerCase()} ${state.doc.no} dari ${state.biz.name}.\nTotal: ${m(t.total)}${t.paid && state.doc.status !== 'paid' ? `\nSisa tagihan: ${m(t.due)}` : ''}\n${state.doc.due ? `Jatuh tempo: ${dateID(state.doc.due)}\n` : ''}${bank ? `\nPembayaran ke:\n${bank}\n` : ''}\nTerima kasih.`;
+}
+function updateWa() {
+  const ph = (state.cli.phone || '').replace(/\D/g, '').replace(/^0/, '62');
+  $('bWa').href = `https://wa.me/${ph.length > 8 ? ph : ''}?text=${encodeURIComponent(summary())}`;
+}
+$('bCopy').onclick = async () => { try { await navigator.clipboard.writeText(summary()); toast('Teks tagihan disalin'); } catch { toast('Tidak bisa menyalin di perangkat ini'); } };
+
+function exportData() {
+  const data = JSON.stringify({ app: 'pembuat-invoice', v: 1, at: new Date().toISOString(), list: store.get('inv.list', []), prof: store.get('inv.prof', null), seq: store.get('inv.seq', 0) });
+  saveFile(new Blob([data], { type: 'application/json' }), `cadangan-invoice-${today()}.json`);
+}
+$('importIn').addEventListener('change', async e => {
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    if (d.app !== 'pembuat-invoice' || !Array.isArray(d.list)) throw 0;
+    const cur = store.get('inv.list', []), ids = new Set(cur.map(x => x.id));
+    const merged = cur.concat(d.list.filter(x => x && x.id && x.data && !ids.has(x.id)));
+    store.set('inv.list', merged); if (d.prof) store.set('inv.prof', d.prof); store.set('inv.seq', Math.max(store.get('inv.seq', 0), +d.seq || 0));
+    toast(`Cadangan dipulihkan: ${merged.length} invoice`);
+  } catch { toast('File cadangan tidak valid'); }
+  e.target.value = '';
+});
+
+/* ---------- tampilan mobile ---------- */
+function setView(v) { document.body.className = 'v-' + v; $('tEd').classList.toggle('on', v === 'ed'); $('tPv').classList.toggle('on', v === 'pv'); if (v === 'pv') setTimeout(fit, 0); replay(v === 'ed' ? $('ed') : document.querySelector('.pv'), 'enter'); }
+$('tEd').onclick = () => setView('ed');
+$('tPv').onclick = () => setView('pv');
+$('dTpl').addEventListener('toggle', renderPickers);
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveInvoice(); } });
+
+/* ---------- mulai ---------- */
+function normalize(s) {
+  const d = sample();
+  for (const k of ['biz', 'cli', 'doc', 'disc', 'tax', 'sign']) s[k] = { ...d[k], ...(s[k] || {}) };
+  if (!Array.isArray(s.items)) s.items = d.items;
+  if (!Array.isArray(s.banks)) s.banks = [];
+  s.id = s.id || uid();
+  return s;
+}
+function start(d) {
+  const draft = (d && d.doc) ? d : store.get('inv.draft', null);
+  state = normalize(draft || sample());
+  renderAll();
+  window.claude?.hot?.snapshot?.(() => state);
+}
+const hot = window.claude?.hot;
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? null);
+if ('serviceWorker' in navigator && !inFrame && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
