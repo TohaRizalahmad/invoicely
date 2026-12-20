@@ -2,6 +2,8 @@
 
 **Invoice rapi, pembayaran lebih cepat.**
 
+**Coba sekarang: https://toharizalahmad.github.io/invoicely/**
+
 Invoicely adalah aplikasi web gratis untuk membuat invoice, kuitansi, nota, dan penawaran harga. Tidak perlu daftar atau login: buka, isi, lalu simpan sebagai PDF. Bisa dipakai di HP maupun komputer, dan bisa di-install seperti aplikasi (PWA).
 
 ## Fitur
