@@ -89,17 +89,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:none}
 #pdfHost{position:fixed;left:-10000px;top:0;width:794px}
 .hide-sm{}
 .mini{display:none}
-@media(max-width:900px){
+.tbar{display:none}
+.stage [data-f]{cursor:pointer}
+.stage [data-f]:hover{outline:1.5px dashed rgba(255,107,53,.75);outline-offset:2px}
+.jump{border-color:var(--yl)!important;box-shadow:0 0 0 4px rgba(255,107,53,.3)!important}
+@media(min-width:640px) and (max-width:900px){.main{grid-template-columns:minmax(280px,1fr) minmax(0,1.15fr)}.ed{padding:12px 12px 80px}.pv{padding:16px 12px}}
+@media(max-width:639px){
  .main{grid-template-columns:minmax(0,1fr)}
- .ed{border-right:0;padding-bottom:110px}
- .pv{padding:16px 12px 110px}
+ .ed{border-right:0;padding-bottom:150px}
+ .pv{padding:16px 12px 150px}
+ #toast{bottom:130px}
+ .tabs{flex-wrap:wrap}
+ body.v-ed .tbar{display:flex;flex:1 0 100%;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mu);padding:0 2px 2px}
+ .tbar b{font:800 17px 'Red Hat Display',sans-serif;color:var(--yl);display:inline-block}
+ .tbar b.bump{animation:bump .45s ease}
+ .tbar small{font-size:12px;color:var(--mu);margin-left:6px;font-weight:400}
  body.v-ed .pv,body.v-pv .ed{display:none}
  .hide-sm{display:none}
  .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln);z-index:10}
  .tabs .btn{flex:1}
  .tabs .on{background:var(--ac);color:#111111;border-color:var(--ac)}
  .ov{padding:0}.sheet{border-radius:18px 18px 0 0}
- body.v-ed .mini{display:block;position:fixed;right:12px;bottom:84px;width:104px;height:147px;z-index:9;padding:0;border:1.5px solid var(--yl);border-radius:10px;background:#ffffff;overflow:hidden;cursor:pointer;touch-action:none;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),border-radius .25s,opacity .2s}
+ body.v-ed .mini{display:block;position:fixed;right:12px;bottom:118px;width:104px;height:147px;z-index:9;padding:0;border:1.5px solid var(--yl);border-radius:10px;background:#ffffff;overflow:hidden;cursor:pointer;touch-action:none;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),border-radius .25s,opacity .2s}
  .mini .msc{display:block;width:794px;transform-origin:top left;transform:scale(.13098);pointer-events:none}
  .mini .mlb{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,17,.88);color:#fafafa;font:700 11px/1 'Red Hat Text',sans-serif;padding:6px 0;text-align:center;pointer-events:none}
  .mini .mx{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(17,17,17,.85);color:#fafafa;font-size:12px;line-height:24px;padding:0;cursor:pointer}
@@ -398,6 +409,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:none}
 </div>
 
 <nav class="tabs" aria-label="Navigasi">
+ <div class="tbar" aria-live="polite"><span id="tbarL">Total</span><span><b id="tbarV"></b><small id="tbarS"></small></span></div>
  <button class="btn on" type="button" id="tEd">Isi data</button>
  <button class="btn" type="button" id="tPv">Preview</button>
  <button class="btn" type="button" id="tSave">Simpan</button>
@@ -534,40 +546,40 @@ function paper(s) {
   const t = calc(s), c = s.doc.cur, m = v => money(v, c);
   const color = /^#[0-9a-f]{6}$/i.test(s.doc.color) ? s.doc.color : '#3b4fd8';
   const tpl = TPLS.some(x => x[0] === s.doc.tpl) ? s.doc.tpl : 'modern';
-  const logo = img(s.biz.logo) ? `<div class="lgw"><img class="lg" src="${img(s.biz.logo)}" alt=""></div>` : '';
+  const logo = img(s.biz.logo) ? `<div class="lgw" data-f="logoIn"><img class="lg" src="${img(s.biz.logo)}" alt=""></div>` : '';
   const info = [br(s.biz.addr), [esc(s.biz.phone), esc(s.biz.email)].filter(Boolean).join(' · '), [esc(s.biz.web), s.biz.tax ? 'NPWP ' + esc(s.biz.tax) : ''].filter(Boolean).join(' · ')].filter(Boolean).join('<br>');
   const st = { unpaid: ['BELUM LUNAS', '#c2410c'], partial: ['DIBAYAR SEBAGIAN', '#b45309'], paid: ['LUNAS', '#15803d'], none: null }[s.doc.status];
   const isQuo = s.doc.type === 'PENAWARAN HARGA';
-  const rows = s.items.filter(i => i.d || +i.p || i.s).map((i, n) => `<tr><td>${n + 1}</td><td><b>${esc(i.d)}</b>${i.s ? `<div class="sub">${br(i.s)}</div>` : ''}</td><td class="r">${num(i.q)} ${esc(i.u)}</td><td class="r">${m(i.p)}</td><td class="r"><b>${m((+i.q || 0) * (+i.p || 0))}</b></td></tr>`).join('') || `<tr><td></td><td style="color:#9aa1b2">Belum ada item</td><td></td><td></td><td></td></tr>`;
-  const tr = (l, v, cls = '') => `<tr class="${cls}"><td>${l}</td><td>${v}</td></tr>`;
+  const rows = s.items.map((i, k) => [i, k]).filter(([i]) => i.d || +i.p || i.s).map(([i, k], n) => `<tr data-f="it-${k}-d"><td>${n + 1}</td><td><b>${esc(i.d)}</b>${i.s ? `<div class="sub">${br(i.s)}</div>` : ''}</td><td class="r">${num(i.q)} ${esc(i.u)}</td><td class="r">${m(i.p)}</td><td class="r"><b>${m((+i.q || 0) * (+i.p || 0))}</b></td></tr>`).join('') || `<tr><td></td><td style="color:#9aa1b2">Belum ada item</td><td></td><td></td><td></td></tr>`;
+  const tr = (l, v, cls = '', f = '') => `<tr class="${cls}"${f ? ` data-f="${f}"` : ''}><td>${l}</td><td>${v}</td></tr>`;
   const tot = [
-    tr('Subtotal', m(t.sub)),
-    t.disc ? tr(`Diskon${s.disc.t === '%' ? ` (${num(s.disc.v)}%)` : ''}`, '− ' + m(t.disc)) : '',
-    +s.tax.v ? tr(`${esc(s.tax.n || 'Pajak')} (${num(s.tax.v)}%)`, m(t.tax)) : '',
-    +s.ship ? tr('Ongkir / biaya lain', m(s.ship)) : '',
-    tr('Total', m(t.total), 'gt'),
-    !isQuo && t.paid && s.doc.status !== 'paid' ? tr('Sudah dibayar', '− ' + m(t.paid)) : '',
-    !isQuo && t.paid && s.doc.status !== 'paid' ? tr('Sisa tagihan', m(t.due), 'due') : ''
+    tr('Subtotal', m(t.sub), '', 'it-0-p'),
+    t.disc ? tr(`Diskon${s.disc.t === '%' ? ` (${num(s.disc.v)}%)` : ''}`, '− ' + m(t.disc), '', 'disc-v') : '',
+    +s.tax.v ? tr(`${esc(s.tax.n || 'Pajak')} (${num(s.tax.v)}%)`, m(t.tax), '', 'tax-v') : '',
+    +s.ship ? tr('Ongkir / biaya lain', m(s.ship), '', 'ship') : '',
+    tr('Total', m(t.total), 'gt', 'disc-v'),
+    !isQuo && t.paid && s.doc.status !== 'paid' ? tr('Sudah dibayar', '− ' + m(t.paid), '', 'dp') : '',
+    !isQuo && t.paid && s.doc.status !== 'paid' ? tr('Sisa tagihan', m(t.due), 'due', 'dp') : ''
   ].join('');
-  const banks = s.banks.filter(b => b.b || b.n).map(b => `<div class="bk"><b>${esc(b.b)}</b><div class="no">${esc(b.n)}</div><span>a.n. ${esc(b.h)}</span></div>`).join('');
+  const banks = s.banks.map((b, k) => [b, k]).filter(([b]) => b.b || b.n).map(([b, k]) => `<div class="bk" data-f="bk-${k}-n"><b>${esc(b.b)}</b><div class="no">${esc(b.n)}</div><span>a.n. ${esc(b.h)}</span></div>`).join('');
   const sig = img(s.sign.img) ? `<img src="${img(s.sign.img)}" alt="">` : '<div class="sp"></div>';
   const showWords = s.words && c === 'IDR' && t.total > 0;
   const [fh, fb] = fontOf(s);
   return `<div class="paper tp-${tpl}" style="--ac:${color};--tint:${tint(color, .08)};--fh:${fh};--fb:${fb}"><div class="deco"></div>
-  <div class="hd"><div class="biz">${logo}<div><div class="bn">${esc(s.biz.name) || 'Nama usaha Anda'}</div><div class="bi">${info}</div></div></div>
-  <div class="ttl"><div class="dt">${esc(s.doc.type)}</div><table class="meta">
-   <tr><td>No.</td><td>${esc(s.doc.no)}</td></tr><tr><td>Tanggal</td><td>${dateID(s.doc.date)}</td></tr>
-   ${s.doc.due ? `<tr><td>${isQuo ? 'Berlaku s.d.' : 'Jatuh tempo'}</td><td>${dateID(s.doc.due)}</td></tr>` : ''}
-   ${s.doc.ref ? `<tr><td>Ref.</td><td>${esc(s.doc.ref)}</td></tr>` : ''}</table></div></div>
-  <div class="pt"><div><div class="lb">${isQuo ? 'Kepada' : 'Ditagihkan kepada'}</div><div class="cn">${esc(s.cli.name) || '-'}</div><div class="bi">${[br(s.cli.addr), [esc(s.cli.phone), esc(s.cli.email)].filter(Boolean).join(' · ')].filter(Boolean).join('<br>')}</div></div>
-  ${st && !isQuo ? `<span class="badge" style="background:${tint(st[1], .12)};color:${st[1]}">${st[0]}</span>` : ''}</div>
+  <div class="hd"><div class="biz">${logo}<div><div class="bn" data-f="biz-name">${esc(s.biz.name) || 'Nama usaha Anda'}</div><div class="bi" data-f="biz-addr">${info}</div></div></div>
+  <div class="ttl"><div class="dt" data-f="doc-type">${esc(s.doc.type)}</div><table class="meta">
+   <tr data-f="doc-no"><td>No.</td><td>${esc(s.doc.no)}</td></tr><tr data-f="doc-date"><td>Tanggal</td><td>${dateID(s.doc.date)}</td></tr>
+   ${s.doc.due ? `<tr data-f="doc-due"><td>${isQuo ? 'Berlaku s.d.' : 'Jatuh tempo'}</td><td>${dateID(s.doc.due)}</td></tr>` : ''}
+   ${s.doc.ref ? `<tr data-f="doc-ref"><td>Ref.</td><td>${esc(s.doc.ref)}</td></tr>` : ''}</table></div></div>
+  <div class="pt"><div><div class="lb">${isQuo ? 'Kepada' : 'Ditagihkan kepada'}</div><div class="cn" data-f="cli-name">${esc(s.cli.name) || '-'}</div><div class="bi" data-f="cli-addr">${[br(s.cli.addr), [esc(s.cli.phone), esc(s.cli.email)].filter(Boolean).join(' · ')].filter(Boolean).join('<br>')}</div></div>
+  ${st && !isQuo ? `<span class="badge" data-f="doc-status" style="background:${tint(st[1], .12)};color:${st[1]}">${st[0]}</span>` : ''}</div>
   <table class="items"><thead><tr><th>No</th><th>Deskripsi</th><th class="r">Qty</th><th class="r">Harga</th><th class="r">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>
-  <div class="sum avoid"><div class="words">${showWords ? `<b>Terbilang</b>${words(s.doc.status === 'paid' || !t.paid ? t.total : t.due)}` : ''}</div><table class="tt">${tot}</table></div>
+  <div class="sum avoid"><div class="words" data-f="words">${showWords ? `<b>Terbilang</b>${words(s.doc.status === 'paid' || !t.paid ? t.total : t.due)}` : ''}</div><table class="tt">${tot}</table></div>
   <div class="ft avoid"><div class="pay">${banks ? `<div class="lb">${isQuo ? 'Rekening pembayaran' : 'Silakan transfer ke'}</div>${banks}` : ''}</div>
-   <div class="sg"><div class="bi">${(c => c ? esc(c) + ', ' : '')(s.biz.addr.split('\n')[0].split(',').pop().replace(/\d+/g, '').trim())}${dateID(s.doc.date)}</div>${sig}<div class="nm">${esc(s.sign.name) || '&nbsp;'}</div><div class="jb">${esc(s.sign.job)}</div></div></div>
-  ${s.notes ? `<div class="nt avoid"><div class="lb">Catatan</div>${br(s.notes)}</div>` : ''}
-  ${s.terms ? `<div class="nt avoid"><div class="lb">Syarat dan ketentuan</div>${br(s.terms)}</div>` : ''}
-  ${s.doc.status === 'paid' && !isQuo ? `<div class="stamp" style="color:#15803d">LUNAS</div>` : ''}
+   <div class="sg" data-f="sign-name"><div class="bi">${(c => c ? esc(c) + ', ' : '')(s.biz.addr.split('\n')[0].split(',').pop().replace(/\d+/g, '').trim())}${dateID(s.doc.date)}</div>${sig}<div class="nm">${esc(s.sign.name) || '&nbsp;'}</div><div class="jb">${esc(s.sign.job)}</div></div></div>
+  ${s.notes ? `<div class="nt avoid" data-f="notes"><div class="lb">Catatan</div>${br(s.notes)}</div>` : ''}
+  ${s.terms ? `<div class="nt avoid" data-f="terms"><div class="lb">Syarat dan ketentuan</div>${br(s.terms)}</div>` : ''}
+  ${s.doc.status === 'paid' && !isQuo ? `<div class="stamp" data-f="doc-status" style="color:#15803d">LUNAS</div>` : ''}
   <div class="bot"></div></div>`;
 }
 
@@ -592,6 +604,11 @@ let lastTotal = null;
 function renderTot() {
   const t = calc(state), m = v => money(v, state.doc.cur);
   $('totBox').innerHTML = `<div><span>Subtotal</span><span>${m(t.sub)}</span></div>${t.disc ? `<div><span>Diskon</span><span>− ${m(t.disc)}</span></div>` : ''}${t.tax ? `<div><span>Pajak</span><span>${m(t.tax)}</span></div>` : ''}${+state.ship ? `<div><span>Ongkir</span><span>${m(state.ship)}</span></div>` : ''}<div class="big"><span>Total</span><span class="${lastTotal !== null && lastTotal !== t.total ? 'bump' : ''}">${m(t.total)}</span></div>${t.paid && state.doc.status !== 'paid' ? `<div><span>Sisa tagihan</span><span>${m(t.due)}</span></div>` : ''}`;
+  const due = t.paid && state.doc.status !== 'paid' && state.doc.type !== 'PENAWARAN HARGA';
+  $('tbarL').textContent = due ? 'Sisa tagihan' : 'Total';
+  $('tbarV').textContent = m(due ? t.due : t.total);
+  $('tbarS').textContent = state.items.filter(i => i.d || +i.p).length + ' item';
+  if (lastTotal !== null && lastTotal !== t.total) replay($('tbarV'), 'bump');
   lastTotal = t.total;
 }
 function renderAmts() { state.items.forEach((i, n) => { const el = $('amt-' + n); if (el) el.textContent = money((+i.q || 0) * (+i.p || 0), state.doc.cur); }); }
@@ -861,16 +878,44 @@ $('importIn').addEventListener('change', async e => {
 });
 
 /* ---------- tampilan mobile ---------- */
-let edTop = 0;
+let edTop = 0, pvTop = 0;
 function setView(v) {
+  const pvEl = document.querySelector('.pv');
   if (document.body.classList.contains('v-ed') && v !== 'ed') edTop = $('ed').scrollTop;
+  if (document.body.classList.contains('v-pv') && v !== 'pv') pvTop = pvEl.scrollTop;
   document.body.className = 'v-' + v; $('tEd').classList.toggle('on', v === 'ed'); $('tPv').classList.toggle('on', v === 'pv');
-  if (v === 'pv') setTimeout(fit, 0);
+  if (v === 'pv') { setTimeout(fit, 0); pvEl.scrollTop = pvTop; }
   if (v === 'ed') $('ed').scrollTop = edTop;
   replay(v === 'ed' ? $('ed') : document.querySelector('.pv'), 'enter');
 }
+/* ketuk bagian di preview untuk langsung mengedit kolomnya */
+function jumpTo(id) {
+  const el = $(id); if (!el) return;
+  const d = el.closest('details'); if (d && !d.open) d.open = true;
+  if (mq.matches && !document.body.classList.contains('v-ed')) setView('ed');
+  const box = el.type === 'file' ? el.closest('.drop') || el.parentElement : el;
+  setTimeout(() => {
+    box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    if (el.type !== 'file') el.focus({ preventScroll: true });
+    box.classList.add('jump'); clearTimeout(box._j); box._j = setTimeout(() => box.classList.remove('jump'), 1400);
+  }, 60);
+}
+scaler.addEventListener('click', e => { const f = e.target.closest('[data-f]'); if (f) jumpTo(f.dataset.f); });
+/* geser kiri/kanan untuk pindah layar (khusus layar kecil) */
+let sw = null;
+document.querySelector('.main').addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  sw = (!mq.matches || e.touches.length > 1 || t.clientX < 24 || t.clientX > innerWidth - 24 || e.target.closest('input,textarea,select,canvas,.tgrid,.drop,#cols')) ? null : { x: t.clientX, y: t.clientY, t: Date.now() };
+}, { passive: true });
+document.querySelector('.main').addEventListener('touchend', e => {
+  if (!sw) return;
+  const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, fast = Date.now() - sw.t < 700; sw = null;
+  if (!fast || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const v = document.body.classList.contains('v-ed') ? 'ed' : 'pv';
+  if (dx < 0 && v === 'ed') setView('pv'); else if (dx > 0 && v === 'pv') setView('ed');
+}, { passive: true });
 /* preview mini melayang (khusus layar kecil) */
-const mini = $('mini'), miniSc = $('miniSc'), mq = matchMedia('(max-width:900px)');
+const mini = $('mini'), miniSc = $('miniSc'), mq = matchMedia('(max-width:639px)');
 let miniT = 0, miniHtml = '';
 function renderMini(html) {
   miniHtml = html;
@@ -884,7 +929,7 @@ function renderMini(html) {
 mq.addEventListener?.('change', () => renderMini(miniHtml));
 function placeMini(x, y) {
   const r = mini.getBoundingClientRect(), m = 8;
-  x = Math.max(m, Math.min(innerWidth - r.width - m, x)); y = Math.max(m + 60, Math.min(innerHeight - r.height - 76, y));
+  x = Math.max(m, Math.min(innerWidth - r.width - m, x)); y = Math.max(m + 60, Math.min(innerHeight - r.height - 112, y));
   mini.style.left = x + 'px'; mini.style.top = y + 'px'; mini.style.right = 'auto'; mini.style.bottom = 'auto';
 }
 function snapMini() {
