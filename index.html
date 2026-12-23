@@ -114,28 +114,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
 #pdfHost{position:fixed;left:-10000px;top:0;width:794px}
 .hide-sm{}
 .mini{display:none}
-.tbar{display:none}
 .stage [data-f]{cursor:pointer}
 .stage [data-f]:hover{outline:1.5px dashed rgba(255,107,53,.75);outline-offset:2px}
 .jump{border-color:var(--yl)!important;box-shadow:0 0 0 4px rgba(255,107,53,.3)!important}
 @media(min-width:640px) and (max-width:900px){.main{grid-template-columns:minmax(280px,1fr) minmax(0,1.15fr)}.ed{padding:12px 12px 80px}.pv{padding:16px 12px}}
 @media(max-width:639px){
  .main{grid-template-columns:minmax(0,1fr)}
- .ed{border-right:0;padding-bottom:150px}
- .pv{padding:16px 12px 150px}
- #toast{bottom:130px}
- .tabs{flex-wrap:wrap}
- body.v-ed .tbar{display:flex;flex:1 0 100%;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mu);padding:0 2px 2px}
- .tbar b{font:800 17px var(--ui);letter-spacing:-.02em;color:var(--yl);display:inline-block;font-variant-numeric:tabular-nums}
- .tbar b.bump{animation:bump .45s ease}
- .tbar small{font-size:12px;color:var(--mu);margin-left:6px;font-weight:400}
+ .app{grid-template-rows:auto auto minmax(0,1fr)}
+ .ed{border-right:0;padding-bottom:40px}
+ .pv{padding:16px 12px 40px}
+ #toast{bottom:max(24px,env(safe-area-inset-bottom))}
  body.v-ed .pv,body.v-pv .ed{display:none}
  .hide-sm{display:none}
- .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(12,12,13,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--ln);z-index:10}
- .tabs .btn{flex:1}
+ .tabs{display:flex;gap:6px;padding:8px 10px;background:#0f0f11;border-bottom:1px solid var(--ln);z-index:5}
+ .tabs .btn{flex:1;flex-direction:column;gap:3px;min-height:52px!important;padding:6px 4px!important;font-size:11.5px!important;font-weight:600;border-radius:10px}
+ .tabs .btn .i{width:18px;height:18px}
  .tabs .on{background:#f4f4f5;color:#111111;border-color:#f4f4f5}
  .ov{padding:0}.sheet{border-radius:18px 18px 0 0}
- body.v-ed .mini{display:block;position:fixed;right:12px;bottom:118px;width:104px;height:147px;z-index:9;padding:0;border:1.5px solid var(--yl);border-radius:10px;background:#ffffff;overflow:hidden;cursor:pointer;touch-action:none;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),border-radius .25s,opacity .2s}
+ body.v-ed .mini{display:block;position:fixed;right:12px;bottom:max(16px,env(safe-area-inset-bottom));width:104px;height:147px;z-index:9;padding:0;border:1.5px solid var(--yl);border-radius:10px;background:#ffffff;overflow:hidden;cursor:pointer;touch-action:none;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),border-radius .25s,opacity .2s}
  .mini .msc{display:block;width:794px;transform-origin:top left;transform:scale(.13098);pointer-events:none}
  .mini .mlb{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,17,.88);color:#fafafa;font:700 11px/1 var(--ui);padding:6px 0;text-align:center;pointer-events:none}
  .mini .mx{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(17,17,17,.85);color:#fafafa;font-size:12px;line-height:24px;padding:0;cursor:pointer}
@@ -253,6 +249,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
 .tcard[aria-pressed=true]{border:2px solid var(--yl);padding:7px}
 .tmini{display:block;width:96px;height:136px;overflow:hidden;border-radius:4px;background:#fff;pointer-events:none}
 .tsc{display:block;width:794px;transform:scale(.1209);transform-origin:top left}
+.btn .i{width:16px;height:16px;flex:none}
+.btn.sm .i{width:14px;height:14px}
+.btn.busy .i{display:none}
 .btn.busy{pointer-events:none;opacity:.85}
 .btn.busy::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -328,10 +327,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
  .tot{font-size:13px;padding:11px 12px}
  .tot .big{font-size:17px}
  .chip{min-height:34px;font-size:12.5px;padding:0 12px}
- .tabs{padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
- .tbar{font-size:12px!important}
- .tbar b{font-size:15px!important}
- .tbar small{font-size:11px!important}
  .sheet{padding:16px 14px}
  .sheet h2{font-size:18px}
  .hrow .tx b{font-size:13.5px}
@@ -340,6 +335,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
  .hsum span{font-size:11px}
  .tag{font-size:10.5px}
  .pvbar{font-size:11px}
+ .pvbar .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}
+ .pvbar .btn{flex-direction:column;gap:3px;min-height:48px;padding:5px 2px;font-size:11px;white-space:nowrap}
+ .pvbar .btn .i{width:17px;height:17px}
  #toast{font-size:13px;padding:9px 14px 9px 12px}
 }
 </style>
@@ -351,11 +349,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
   <img src="icon.svg" width="34" height="34" alt="">
   <div><b>Invoicely</b></div>
  </div>
- <button class="btn hide-sm" id="bNew" type="button">Baru</button>
- <button class="btn" id="bHist" type="button">Riwayat</button>
- <button class="btn hide-sm" id="bSave" type="button">Simpan</button>
- <button class="btn pri hide-sm" id="bPdf" type="button">Unduh PDF</button>
+ <button class="btn hide-sm" id="bNew" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/></svg>Baru</button>
+ <button class="btn" id="bHist" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>Riwayat</button>
+ <button class="btn hide-sm" id="bSave" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Simpan</button>
+ <button class="btn pri hide-sm" id="bPdf" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Unduh PDF</button>
 </header>
+<nav class="tabs" aria-label="Navigasi">
+ <button class="btn on" type="button" id="tEd"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Isi data</span></button>
+ <button class="btn" type="button" id="tPv"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Preview</span></button>
+ <button class="btn" type="button" id="tSave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg><span>Simpan</span></button>
+ <button class="btn pri" type="button" id="tPdf"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>PDF</span></button>
+</nav>
 <div class="main">
 <form class="ed" id="ed" autocomplete="off" onsubmit="return false">
  <p class="note" id="sampleNote">Data di bawah hanya contoh. Ganti dengan data usaha Anda, preview berubah saat Anda mengetik.</p>
@@ -488,19 +492,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
 
 <section class="pv" aria-label="Preview invoice">
  <div class="pvbar"><span>Preview A4, sama persis dengan PDF</span>
-  <span class="row"><button class="btn sm" type="button" id="bShare">Bagikan</button><a class="btn sm" id="bWa" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a><a class="btn sm" id="bMail" href="#">Kirim email</a><button class="btn sm" type="button" id="bCopy">Salin teks</button></span></div>
+  <span class="row"><button class="btn sm" type="button" id="bShare"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>Bagikan</button><a class="btn sm" id="bWa" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg>WhatsApp</a><a class="btn sm" id="bMail" href="#"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a><button class="btn sm" type="button" id="bCopy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Salin teks</button></span></div>
  <div class="stage" id="stage"><div class="scaler" id="scaler"></div></div>
 </section>
 </div>
 </div>
 
-<nav class="tabs" aria-label="Navigasi">
- <div class="tbar" aria-live="polite"><span id="tbarL">Total</span><span><b id="tbarV"></b><small id="tbarS"></small></span></div>
- <button class="btn on" type="button" id="tEd">Isi data</button>
- <button class="btn" type="button" id="tPv">Preview</button>
- <button class="btn" type="button" id="tSave">Simpan</button>
- <button class="btn pri" type="button" id="tPdf">PDF</button>
-</nav>
 
 <div class="mini" id="mini" role="button" tabindex="0" aria-label="Preview mini, ketuk untuk melihat penuh">
  <span class="msc" id="miniSc" aria-hidden="true"></span>
@@ -716,11 +713,6 @@ let lastTotal = null;
 function renderTot() {
   const t = calc(state), m = v => money(v, state.doc.cur);
   $('totBox').innerHTML = `<div><span>Subtotal</span><span>${m(t.sub)}</span></div>${t.disc ? `<div><span>Diskon</span><span>− ${m(t.disc)}</span></div>` : ''}${t.tax ? `<div><span>Pajak</span><span>${m(t.tax)}</span></div>` : ''}${+state.ship ? `<div><span>Ongkir</span><span>${m(state.ship)}</span></div>` : ''}${t.pph ? `<div><span>${esc(state.pph.n || 'PPh')}</span><span>− ${m(t.pph)}</span></div>` : ''}<div class="big"><span>Total</span><span class="${lastTotal !== null && lastTotal !== t.total ? 'bump' : ''}">${m(t.total)}</span></div>${t.paid && state.doc.status !== 'paid' ? `<div><span>Sisa tagihan</span><span>${m(t.due)}</span></div>` : ''}`;
-  const due = t.paid && state.doc.status !== 'paid' && state.doc.type !== 'PENAWARAN HARGA';
-  $('tbarL').textContent = due ? 'Sisa tagihan' : 'Total';
-  $('tbarV').textContent = m(due ? t.due : t.total);
-  $('tbarS').textContent = state.items.filter(i => i.d || +i.p).length + ' item';
-  if (lastTotal !== null && lastTotal !== t.total) replay($('tbarV'), 'bump');
   lastTotal = t.total;
 }
 function renderAmts() { state.items.forEach((i, n) => { const el = $('amt-' + n); if (el) el.textContent = money((+i.q || 0) * (+i.p || 0), state.doc.cur); }); }
@@ -1043,7 +1035,7 @@ function replay(el, cls) { if (!el) return; el.classList.remove(cls); void el.of
 function swapAnim() { replay($('stage'), 'swap'); }
 function markNew(id) { const l = $(id).lastElementChild; if (l) l.classList.add('new'); }
 const pdfBtns = () => [$('bPdf'), $('tPdf'), $('bShare')];
-function setBusy(on) { pdfBtns().forEach(b => { if (on) { b.dataset.t = b.textContent; b.classList.add('busy'); b.textContent = b.id === 'tPdf' ? '' : 'Membuat PDF'; } else if (b.dataset.t) { b.classList.remove('busy'); b.textContent = b.dataset.t; } }); }
+function setBusy(on) { pdfBtns().forEach(b => { if (on) { b._h = b.innerHTML; b.classList.add('busy'); b.innerHTML = b.id === 'tPdf' ? '<span>Membuat</span>' : 'Membuat PDF'; } else if (b._h) { b.classList.remove('busy'); b.innerHTML = b._h; b._h = ''; } }); }
 let busy = false;
 async function doPdf() {
   if (busy) return; busy = true; setBusy(true);
@@ -1147,7 +1139,7 @@ function renderMini(html) {
 mq.addEventListener?.('change', () => renderMini(miniHtml));
 function placeMini(x, y) {
   const r = mini.getBoundingClientRect(), m = 8;
-  x = Math.max(m, Math.min(innerWidth - r.width - m, x)); y = Math.max(m + 60, Math.min(innerHeight - r.height - 112, y));
+  x = Math.max(m, Math.min(innerWidth - r.width - m, x)); y = Math.max(m + 120, Math.min(innerHeight - r.height - 16, y));
   mini.style.left = x + 'px'; mini.style.top = y + 'px'; mini.style.right = 'auto'; mini.style.bottom = 'auto';
 }
 function snapMini() {
