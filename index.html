@@ -28,7 +28,6 @@ header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
 .brand b{font:800 21px/1 var(--ui);letter-spacing:-.02em}
 .brand b::after{content:'.';color:var(--yl)}
-.brand small{display:block;color:var(--mu);font-size:12px;font-weight:500;letter-spacing:.01em;margin-top:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln2);background:#17171a;font-weight:600;font-size:14.5px;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .btn:hover{border-color:#4a4a52;background:#1c1c20}
 .btn.pri{background:linear-gradient(180deg,#ff7a47,#ff6b35);color:#141414;border-color:#ff6b35;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
@@ -128,7 +127,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
  .mini.min .mic{display:block;position:absolute;inset:0;margin:auto;width:24px;height:24px;pointer-events:none}
  body.v-ed .mini.flash{box-shadow:0 0 0 4px rgba(255,107,53,.35),0 12px 30px rgba(0,0,0,.55)}
 }
-@media(max-width:420px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}}
+@media(max-width:420px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Kertas invoice: hanya warna hex/rgba agar PDF akurat */
@@ -285,7 +284,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--yl);outline:none;back
 <header>
  <div class="brand">
   <img src="icon.svg" width="34" height="34" alt="">
-  <div><b>Invoicely</b><small>Invoice rapi, pembayaran lebih cepat</small></div>
+  <div><b>Invoicely</b></div>
  </div>
  <button class="btn hide-sm" id="bNew" type="button">Baru</button>
  <button class="btn" id="bHist" type="button">Riwayat</button>
